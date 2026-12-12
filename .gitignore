@@ -1,0 +1,16 @@
+
+# Private credentials
+secrets.h
+credentials.h
+.env
+.env.*
+
+# Build files
+build/
+.pio/
+*.bin
+*.elf
+
+# Temporary files
+.DS_Store
+*.tmp
