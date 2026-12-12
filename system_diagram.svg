@@ -1,0 +1,55 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="500" viewBox="0 0 900 500">
+
+  <rect width="900" height="500" fill="#f1f5f9"/>
+
+  <text x="450" y="45" text-anchor="middle"
+        font-size="27" font-weight="bold" fill="#123">
+    Smart IoT Light Monitoring System
+  </text>
+
+  <rect x="40" y="130" width="220" height="180"
+        rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <text x="150" y="170" text-anchor="middle"
+        font-size="21" font-weight="bold">ESP32 Device</text>
+  <text x="150" y="215" text-anchor="middle" font-size="17">LDR Sensor</text>
+  <text x="150" y="250" text-anchor="middle" font-size="17">LED Output</text>
+  <text x="150" y="280" text-anchor="middle" font-size="15">WiFi Connection</text>
+
+  <rect x="340" y="130" width="220" height="180"
+        rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+  <text x="450" y="175" text-anchor="middle"
+        font-size="21" font-weight="bold">MQTT Broker</text>
+  <text x="450" y="220" text-anchor="middle" font-size="17">HiveMQ</text>
+  <text x="450" y="255" text-anchor="middle" font-size="16">Data Transport</text>
+
+  <rect x="640" y="130" width="220" height="180"
+        rx="15" fill="#f3e8ff" stroke="#9333ea" stroke-width="3"/>
+  <text x="750" y="175" text-anchor="middle"
+        font-size="21" font-weight="bold">Web Dashboard</text>
+  <text x="750" y="220" text-anchor="middle" font-size="17">Live Readings</text>
+  <text x="750" y="255" text-anchor="middle" font-size="17">Connection Status</text>
+
+  <path d="M260 220 H340" stroke="#333" stroke-width="4"
+        fill="none"/>
+  <path d="M330 210 L340 220 L330 230" stroke="#333"
+        stroke-width="3" fill="none"/>
+
+  <path d="M560 220 H640" stroke="#333" stroke-width="4"
+        fill="none"/>
+  <path d="M630 210 L640 220 L630 230" stroke="#333"
+        stroke-width="3" fill="none"/>
+
+  <text x="300" y="200" text-anchor="middle" font-size="14">WiFi</text>
+  <text x="600" y="200" text-anchor="middle" font-size="14">MQTT</text>
+
+  <rect x="180" y="370" width="540" height="75"
+        rx="12" fill="#fff" stroke="#64748b" stroke-width="2"/>
+  <text x="450" y="400" text-anchor="middle"
+        font-size="18" font-weight="bold">Reliability &amp; Security</text>
+  <text x="450" y="425" text-anchor="middle" font-size="15">
+    Offline Buffer | Reconnection | Secrets Protection
+  </text>
+
+</svg>
