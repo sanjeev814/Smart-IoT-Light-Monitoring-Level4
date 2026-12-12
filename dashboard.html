@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart IoT Light Dashboard</title>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #eef2f7;
+      padding: 30px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 450px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px #ccc;
+    }
+    h1 { color: #174ea6; }
+    #value {
+      font-size: 45px;
+      color: #16a34a;
+    }
+    #status { font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h1>Smart IoT Light Monitoring</h1>
+
+  <div class="card">
+    <h2>Connection Status</h2>
+    <p id="status">Connecting...</p>
+  </div>
+
+  <div class="card">
+    <h2>Light Sensor Value</h2>
+    <div id="value">--</div>
+    <p id="time">Waiting for data...</p>
+  </div>
+
+  <div class="card">
+    <h2>Recent Readings</h2>
+    <ul id="history"></ul>
+  </div>
+
+  <script>
+    const topic = "upstartintern/sanjeev814/level4/light";
+
+    const client = mqtt.connect(
+      "wss://broker.hivemq.com:8884/mqtt"
+    );
+
+    client.on("connect", function () {
+      document.getElementById("status").innerText =
+        "Connected";
+
+      client.subscribe(topic);
+    });
+
+    client.on("reconnect", function () {
+      document.getElementById("status").innerText =
+        "Reconnecting...";
+    });
+
+    client.on("offline", function () {
+      document.getElementById("status").innerText =
+        "Offline";
+    });
+
+    client.on("error", function (error) {
+      document.getElementById("status").innerText =
+        "Connection error";
+      console.log(error);
+    });
+
+    client.on("message", function (receivedTopic, message) {
+      try {
+        const data = JSON.parse(message.toString());
+
+        document.getElementById("value").innerText =
+          data.light;
+
+        document.getElementById("time").innerText =
+          "Device time: " + data.time + " ms";
+
+        const item = document.createElement("li");
+        item.innerText = "Light: " + data.light;
+
+        const history = document.getElementById("history");
+        history.prepend(item);
+
+        while (history.children.length > 10) {
+          history.removeChild(history.lastChild);
+        }
+      } catch (error) {
+        console.log("Invalid message", error);
+      }
+    });
+  </script>
+
+</body>
+</html>
